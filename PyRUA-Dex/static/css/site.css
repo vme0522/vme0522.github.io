@@ -680,3 +680,95 @@ html:not(.js) .th-tab.on { background: var(--red); }
 /* ---------- footer (2026-11-25): project names never broken at their hyphen, lines of even length ---------- */
 .foot p { text-wrap: balance; }
 .foot p a { white-space: nowrap; }
+
+/* ---------- two real platforms, real-world trials, ablation of exploration, growing bars (2026-12-07) ---------- */
+:root { --blue: #6F86A6; }                               /* platform B (Wuji Hand 2): a blue grey beside the reds */
+/* platform B's films in the teaser: four 16:9 tiles in a row, two by two on narrower windows */
+.clips.clips-wuji { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 720px) { .clips.clips-wuji { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) { .clips.clips-wuji { gap: 8px; } }
+.platform b { margin-right: 2px; color: var(--ink); font-weight: 700; }
+.k-label.grid-label { display: flex; margin: 0 0 10px; font-size: 12px; }
+.num-grid.three + .k-label.grid-label { margin-top: 4px; }
+
+/* horizontal bars: a row per task, a bar per series, n / N or % at the bar's end; the track shows quarters */
+.hbars { --name: minmax(180px, 1.3fr); position: relative; }
+.hb-row { display: grid; grid-template-columns: var(--name) 2fr; gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.hb-name { min-width: 0; }
+.hb-name b { display: block; font-size: 14.5px; font-weight: 650; line-height: 1.25; color: var(--ink); }
+.hb-name small { display: block; font-size: 12.5px; line-height: 1.35; color: var(--mute); }
+.hb-set { display: grid; gap: 4px; }
+.hb { display: grid; grid-template-columns: 1fr 64px; gap: 10px; align-items: center; }
+.hb-tr { position: relative; height: 10px; background-image: linear-gradient(90deg, #EEE8E8 1px, transparent 1px); background-size: 25% 100%;
+  border-right: 1px solid #EEE8E8; }
+.hb-tr i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) * 1%); border-radius: 0 4px 4px 0; background: var(--bar); outline: none; }
+.hb-tr i::after { content: ""; position: absolute; inset: -5px 0; }
+.hb-tr i:hover, .hb-tr i:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(154, 0, 0, .22); }
+.hb b { text-align: right; font-size: 13.5px; font-weight: 600; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hb.a i, .hb.o i { background: var(--red); }
+.hb.a b, .hb.o b { color: var(--ink); }
+.hb.n i { background: var(--rose); }
+.hb.b i { background: var(--blue); }
+.hb-axis { display: grid; grid-template-columns: var(--name) 2fr; gap: 16px; padding-top: 6px; font-size: 12px; color: var(--mute); }
+.hb-axis .axis-ticks { margin-right: 74px; }
+.tr-card .key i, .ab-card .key i { border-radius: 3px; }
+.key i.ka { background: var(--red); }
+.key i.kn { background: var(--rose); }
+.key i.kb { background: var(--blue); }
+.tr-total { margin: 0 0 6px; }
+.tr-card .rs-top { margin-bottom: 4px; }
+.tr-card + .ins-grid { margin-top: 18px; }
+.ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.ab-card .k-label { display: flex; margin-bottom: 6px; font-size: 12px; }
+.ab-card .hbars { --name: minmax(150px, 1fr); }
+.ab-card .hb-row { grid-template-columns: var(--name) 1.5fr; }
+.ab-card .hb-axis { grid-template-columns: var(--name) 1.5fr; }
+.ab-note { margin: 12px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--sub); text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.tid { margin-left: 4px; font-size: 11.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.ab-grid + .h3 { margin-top: 72px; }
+@media (max-width: 1060px) { .ab-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .hb-row, .ab-card .hb-row { grid-template-columns: 1fr; gap: 6px; }
+  .hb-axis, .ab-card .hb-axis { grid-template-columns: 1fr; }
+  .hb-axis .axis-pad { display: none; }
+  .ab-note { text-align: left; }
+}
+
+/* growing bars: a chart's bars start at zero and grow to their values once it comes into view, row after row, while
+   its numbers count up (site.js adds .bars-in and sets each row's --d); without the script they stand at full length.
+   The transition belongs to .bars-in only, so the bars do not first shrink to zero when the page loads. */
+.js [data-bars].bars-in .score .fill, .js [data-bars].bars-in .hb-tr i { transition: width 1.8s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms); }
+.js [data-bars].bars-in .track2 .pt, .js [data-bars].bars-in .track2 .seg {
+  transition: left 1.8s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms), width 1.8s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms); }
+.js [data-bars]:not(.bars-in) .score .fill, .js [data-bars]:not(.bars-in) .hb-tr i { width: 0; }
+.js [data-bars]:not(.bars-in) .track2 .pt, .js [data-bars]:not(.bars-in) .track2 .seg { left: 0; }
+.js [data-bars]:not(.bars-in) .track2 .seg { width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-bars].bars-in .score .fill, .js [data-bars].bars-in .hb-tr i, .js [data-bars].bars-in .track2 .pt, .js [data-bars].bars-in .track2 .seg { transition: none; }
+}
+/* the axis of the bar charts takes the dot chart's named areas; the platforms' chips in two even rows */
+.hb-axis { grid-template-areas: "pad ticks"; }
+.ab-grid { align-items: stretch; }
+.platform.pf-two { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; margin-bottom: 10px; }
+.platform.pf-four { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; margin-top: 0; }
+@media (max-width: 1060px) { .platform.pf-four { grid-template-columns: repeat(2, auto); } }
+@media (max-width: 720px) {
+  .hb-axis, .ab-card .hb-axis { grid-template-areas: "ticks"; }
+  .platform.pf-two, .platform.pf-four { grid-template-columns: 1fr; }
+}
+/* the theatre's thumbnail strip on wide windows: every cell as wide as in the six-film piano strip, the strip centred
+   (the four task families with two films, one per platform, made cells half the film wide) */
+@media (min-width: 1061px) {
+  .th-thumbs { grid-auto-columns: calc((100% - 5 * 8px) / 6); justify-content: center; }
+}
+/* the Bench2Dex table's lower group: PyRUA-Dex after exploration only and the programs written without exploration */
+.lb tr.grp-row td { padding: 10px 14px 6px; font-size: 11.5px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--red);
+  background: var(--bg-2); white-space: normal; }
+.lb tr.variant td { color: var(--sub); }
+/* tablets: the platforms' two chips one above the other (a chip's text no longer breaks), and a row of three finding
+   cards as one column instead of two cards and one alone */
+.platform b { white-space: nowrap; }
+@media (max-width: 1060px) {
+  .platform.pf-two { grid-template-columns: auto; }
+  .ins-grid { grid-template-columns: 1fr; }
+}

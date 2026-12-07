@@ -368,6 +368,74 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInk);
   });
 
+  /* bar charts: the bars grow from zero once a chart comes into view, row after row, and the numbers beside them count
+     up with the same easing; a number after "/" (the trials of n / N) stays as it is */
+  var charts = Array.prototype.slice.call(document.querySelectorAll("[data-bars]"));
+  var DUR = 1800, STEP = 90;
+  function ease(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }        // close to the CSS cubic-bezier(.16, 1, .3, 1)
+  function counters(chart) {
+    var list = [];
+    Array.prototype.forEach.call(chart.querySelectorAll("[data-count]"), function (el) {
+      var row = el.closest("tr, .dumb-row, .hb-row");
+      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = walk.nextNode())) {
+        var text = n.nodeValue, parts = [], re = /(\/\s*)?(\d+(?:\.\d+)?)/g, m, last = 0, any = false;
+        while ((m = re.exec(text))) {
+          parts.push(text.slice(last, m.index));
+          if (m[1]) parts.push(m[0]);
+          else { parts.push({ v: parseFloat(m[2]), dec: (m[2].split(".")[1] || "").length }); any = true; }
+          last = m.index + m[0].length;
+        }
+        parts.push(text.slice(last));
+        if (any) list.push({ node: n, parts: parts, text: text, delay: row ? row._d || 0 : 0 });
+      }
+    });
+    return list;
+  }
+  function show(c, f) {
+    c.node.nodeValue = c.parts.map(function (p) { return typeof p === "string" ? p : (p.v * f).toFixed(p.dec); }).join("");
+  }
+  if (reduce || !hasIO || !window.requestAnimationFrame) {
+    charts.forEach(function (ch) { ch.classList.add("bars-in"); });
+  } else {
+    charts.forEach(function (ch) {
+      Array.prototype.forEach.call(ch.querySelectorAll("tbody tr, .dumb-row, .hb-row"), function (r, i) {
+        r._d = Math.min(i, 14) * STEP;
+        r.style.setProperty("--d", r._d + "ms");
+      });
+      ch._counts = counters(ch);
+      ch._counts.forEach(function (c) { show(c, 0); });
+    });
+    var bio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var ch = e.target, cs = ch._counts, t0 = null;
+        bio.unobserve(ch);
+        ch.classList.add("bars-in");
+        requestAnimationFrame(function frame(now) {
+          if (t0 === null) t0 = now;
+          var going = false;
+          cs.forEach(function (c) {
+            var t = (now - t0 - c.delay) / DUR;
+            if (t >= 1) { if (c.node.nodeValue !== c.text) c.node.nodeValue = c.text; return; }
+            going = true;
+            if (t > 0) show(c, ease(t));
+          });
+          if (going) requestAnimationFrame(frame);
+        });
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.2 });
+    charts.forEach(function (ch) { bio.observe(ch); });
+    // printing (or saving as PDF) shows every chart whole, also those never scrolled to
+    window.addEventListener("beforeprint", function () {
+      charts.forEach(function (ch) {
+        bio.unobserve(ch);
+        ch.classList.add("bars-in");
+        ch._counts.forEach(function (c) { c.node.nodeValue = c.text; c.delay = -1e9; });
+      });
+    });
+  }
+
   /* reveal on scroll */
   var rv = document.querySelectorAll(".rv");
   if (reduce || !hasIO) {
