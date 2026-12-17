@@ -453,8 +453,7 @@ latest_posts:
   <h2>News</h2>
   <p>
     <time datetime="2026-12"><strong>2026-12</strong></time> —
-    Awarded the <strong>Academic Star Model</strong> of Tongji University, one of only
-    <strong class="pub-spotlight">6</strong> recipients university-wide.
+    Awarded the <strong>Academic Star Model</strong> of Tongji University.
   </p>
   <p>
     <time datetime="2026-11"><strong>2026-11</strong></time> —
