@@ -442,6 +442,11 @@ latest_posts:
 <section id="news" class="home-section">
   <h2>News</h2>
   <p>
+    <time datetime="2026-12"><strong>2026-12</strong></time> —
+    Awarded the <strong>Academic Star Model</strong> of Tongji University, one of only
+    <strong class="pub-spotlight">6</strong> recipients university-wide.
+  </p>
+  <p>
     <time datetime="2026-11"><strong>2026-11</strong></time> —
     <a href="https://vme0522.github.io/PyRUA-Dex/"><strong>PyRUA-Dex</strong></a> achieves
     <strong class="pub-spotlight">SOTA</strong> on the
@@ -499,6 +504,11 @@ latest_posts:
     <div class="honors-group">
       <h3>Academic Honors</h3>
       <ul class="honors-list academic-list">
+        <li>
+          <time datetime="2026-12"><strong>2026-12</strong></time>
+          <strong class="academic-title">Academic Star Model</strong>
+          <span class="academic-institution">Tongji University (6 recipients university-wide)</span>
+        </li>
         <li>
           <time datetime="2026-05"><strong>2026-05</strong></time>
           <strong class="academic-title">Qidi Scholarship</strong>
