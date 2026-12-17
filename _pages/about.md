@@ -302,6 +302,16 @@ latest_posts:
     column-gap: 3rem;
   }
 
+  .academic-list li {
+    row-gap: 0.2rem;
+  }
+
+  .academic-note {
+    grid-column: 2 / -1;
+    font-size: 0.85rem;
+    color: #777777;
+  }
+
   .academic-title,
   .competition-result {
     font-weight: 700;
@@ -507,7 +517,8 @@ latest_posts:
         <li>
           <time datetime="2026-12"><strong>2026-12</strong></time>
           <strong class="academic-title">Academic Star Model</strong>
-          <span class="academic-institution">Tongji University (6 recipients university-wide)</span>
+          <span class="academic-institution">Tongji University</span>
+          <small class="academic-note">One of only 6 recipients university-wide</small>
         </li>
         <li>
           <time datetime="2026-05"><strong>2026-05</strong></time>
